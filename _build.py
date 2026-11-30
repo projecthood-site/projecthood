@@ -1041,7 +1041,48 @@ _stories_home_cards = "\n".join(_story_card(s, i + 1) for i, s in enumerate(STOR
 # ---------------------------------------------------------------------------
 
 # -------- HOME --------
+# --- Giving Tuesday banner ----------------------------------------------
+# A time-boxed campaign banner at the top of the home page. It removes itself
+# after the last day below, so a stale campaign cannot sit on the site: the
+# nightly rebuild simply stops emitting it. For a future campaign, change the
+# date and the image and nothing else.
+GIVING_TUESDAY_LAST_DAY = "2026-12-01"          # inclusive
+GIVING_TUESDAY_IMG = "img/giving-tuesday-2026.jpg"
+GIVING_TUESDAY_URL = "https://projecthood.networkforgood.com/"
+GIVING_TUESDAY_ALT = (
+    "Giving Tuesday, December 1, 2026 - invest in the next generation of "
+    "Chicago's South Side. Give today at projecthood.org."
+)
+
+
+def _giving_tuesday_banner():
+    """The campaign banner, or an empty string once the campaign is over."""
+    from datetime import date
+    try:
+        last = date.fromisoformat(GIVING_TUESDAY_LAST_DAY)
+    except ValueError:
+        return ""
+    if date.today() > last:
+        return ""
+    return (
+        '<!-- GIVING TUESDAY BANNER - auto-removes after '
+        + GIVING_TUESDAY_LAST_DAY + ' -->\n'
+        '<section style="padding:0;background:var(--black);">\n'
+        '  <a href="' + GIVING_TUESDAY_URL + '" style="display:block;line-height:0;" '
+        'aria-label="Give to Project H.O.O.D. this Giving Tuesday">\n'
+        '    <img src="' + GIVING_TUESDAY_IMG + '" alt="' + GIVING_TUESDAY_ALT + '" '
+        'style="width:100%;display:block;height:auto;">\n'
+        '  </a>\n'
+        '</section>'
+    )
+
+
+_gt_banner = _giving_tuesday_banner()
+print("  [Home] Giving Tuesday banner: " + ("LIVE" if _gt_banner else "expired, not rendered"))
+
+
 home_body = f"""
+{_gt_banner}
 <!-- HERO — LEO CENTER -->
 <section class="hero bg-black">
   <div class="wrap">
