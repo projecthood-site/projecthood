@@ -1048,6 +1048,7 @@ _stories_home_cards = "\n".join(_story_card(s, i + 1) for i, s in enumerate(STOR
 # date and the image and nothing else.
 GIVING_TUESDAY_LAST_DAY = "2026-12-01"          # inclusive
 GIVING_TUESDAY_IMG = "img/giving-tuesday-2026.jpg"
+GIVING_TUESDAY_IMG_2X = "img/giving-tuesday-2026@2x.jpg"   # for Retina / large screens
 GIVING_TUESDAY_URL = "https://projecthood.networkforgood.com/"
 GIVING_TUESDAY_ALT = (
     "Giving Tuesday, December 1, 2026 - invest in the next generation of "
@@ -1070,7 +1071,10 @@ def _giving_tuesday_banner():
         '<section style="padding:0;background:var(--black);">\n'
         '  <a href="' + GIVING_TUESDAY_URL + '" style="display:block;line-height:0;" '
         'aria-label="Give to Project H.O.O.D. this Giving Tuesday">\n'
-        '    <img src="' + GIVING_TUESDAY_IMG + '" alt="' + GIVING_TUESDAY_ALT + '" '
+        '    <img src="' + GIVING_TUESDAY_IMG + '" '
+        'srcset="' + GIVING_TUESDAY_IMG + ' 1920w, ' + GIVING_TUESDAY_IMG_2X + ' 3840w" '
+        'sizes="100vw" '
+        'alt="' + GIVING_TUESDAY_ALT + '" '
         'style="width:100%;display:block;height:auto;">\n'
         '  </a>\n'
         '</section>'
