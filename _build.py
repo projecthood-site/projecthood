@@ -4424,6 +4424,57 @@ JOBS = [
         "conditions": "",
         "fair_chance": False,
     },
+    {
+        "slug": "business-services-representative",
+        "title": "Business Services Representative",
+        "dept": "",
+        "tag": "tag-green",
+        "type": "Full-time, exempt",
+        "pay": "$50,000 annually",
+        "schedule": "Full-time salaried",
+        "reports_to": "Director of Workforce Development and Resources",
+        "location": "6620 S. King Drive, Chicago",
+        "benefits": "401(k) with employer match, health and dental insurance, paid time off",
+        "term": "",
+        "funding": "",
+        "teaser": "Build relationships with employers across Chicago&rsquo;s South Side and the region to line up jobs for our workforce participants.",
+        "summary": (
+            "The Business Services Representative builds relationships with employers on Chicago&rsquo;s South "
+            "Side and across the region to secure job openings before participants complete training. The "
+            "representative meets with employers to understand their hiring needs and identify positions that "
+            "match participants&rsquo; skills and experience."
+        ),
+        "summary_2": (
+            "Working with the Adult and Dislocated Worker Career Planners, the representative connects "
+            "participants with those openings, coordinates interviews, and follows up with employers to "
+            "confirm placements."
+        ),
+        "duties": [
+            ("", [
+                "Meet with employers to identify current and upcoming hiring needs, and secure job orders that specify wages, required qualifications, hiring timelines, and interview procedures.",
+                "Share openings across the American Job Center network and coordinate recruitment with the Chicago Cook Workforce Partnership&rsquo;s business services team, industry partners, and local chambers of commerce.",
+                "Work with the Adult and Dislocated Worker Career Planners to screen candidates against job requirements, prepare them for interviews, and arrange interviews with employers.",
+                "Coordinate hiring events around when participants earn their credentials.",
+                "Partner with employers to develop on-the-job training, Registered Apprenticeships, and other paid work experiences.",
+                "Connect employers facing potential layoffs with Rapid Response partners and layoff-aversion services.",
+                "Confirm each placement, starting wage, and start date with the employer.",
+                "Record employer services in IWDS 2.0 and Career Connect, and track businesses served, job orders opened and filled, and participant placements.",
+                "Other duties as assigned.",
+            ]),
+        ],
+        "required": [
+            "At least 2 years of experience in employer relations, recruiting, business development, or job development",
+            "Strong employer outreach and presentation skills",
+            "Valid driver&rsquo;s license",
+            "Reliable transportation",
+        ],
+        "preferred": [
+            "Established relationships with Chicago-area employers, especially in construction, transportation, logistics, or healthcare",
+            "Experience with WIOA business services, work-based learning programs, or employer recruitment platforms",
+        ],
+        "conditions": "",
+        "fair_chance": False,
+    },
 ]
 
 
