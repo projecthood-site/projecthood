@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Check out repo
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history, so the staging sync below can compare branches
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -35,3 +37,37 @@ jobs:
           git add -A
           git diff --staged --quiet || git commit -m "chore: auto-rebuild [skip ci]"
           git push
+
+      # Keep staging in step with main, so the admin panel's Publish box only
+      # ever lists changes that are really waiting. Runs whenever main changes.
+      - name: Sync staging with main
+        if: github.ref == 'refs/heads/main'
+        env:
+          EVENTBRITE_TOKEN: ${{ secrets.EVENTBRITE_TOKEN }}
+        run: |
+          git fetch origin staging
+          # Nothing waiting on staging: move it to match main exactly.
+          if git merge-base --is-ancestor origin/staging HEAD; then
+            git push origin HEAD:refs/heads/staging
+            echo "staging fast-forwarded to main"
+            exit 0
+          fi
+          # Staging has unpublished changes: bring main's changes in alongside them.
+          git checkout -B staging origin/staging
+          if ! git merge --no-edit -m "chore: sync staging with main [skip ci]" origin/main; then
+            conflicted=$(git diff --name-only --diff-filter=U)
+            # Generated pages are rebuilt below, so conflicts there are safe to settle.
+            # A conflict in anything else needs a person.
+            if echo "$conflicted" | grep -qv '\.html$'; then
+              git merge --abort
+              echo "::warning::Staging was not synced. Its unpublished changes conflict with main in: $conflicted"
+              exit 0
+            fi
+            git checkout --theirs -- $conflicted
+            git add -A
+            git commit --no-edit -m "chore: sync staging with main [skip ci]"
+          fi
+          python3 _build.py
+          git add -A
+          git diff --staged --quiet || git commit -m "chore: auto-rebuild [skip ci]"
+          git push origin staging
