@@ -4324,6 +4324,106 @@ JOBS = [
         ),
         "fair_chance": False,
     },
+    {
+        "slug": "career-planner-dislocated-worker",
+        "title": "Career Planner — Dislocated Worker",
+        "dept": "",
+        "tag": "tag-green",
+        "type": "Full-time, exempt",
+        "pay": "$50,000 annually",
+        "schedule": "Full-time salaried",
+        "reports_to": "Director of Workforce Development and Resources",
+        "location": "6620 S. King Drive, Chicago",
+        "benefits": "401(k) with employer match, health and dental insurance, paid time off",
+        "term": "",
+        "funding": "",
+        "teaser": "Help workers who lost their jobs to layoffs or closures get back to work in jobs that pay a living wage.",
+        "summary": (
+            "The Dislocated Worker Career Planner helps displaced workers return to the workforce and gain "
+            "employment that builds on their experience and pays a living wage. From enrollment through job "
+            "placement, the planner works with each participant to identify transferable skills, explore "
+            "career options, and connect with training providers and employers. After placement, the planner "
+            "follows up to address workplace challenges and support job retention."
+        ),
+        "summary_2": (
+            "Time is split equally between the dislocated worker caseload for Project H.O.O.D.&rsquo;s "
+            "Workforce Innovation and Opportunity Act (WIOA) delegate program and other Project H.O.O.D. "
+            "workforce programs."
+        ),
+        "duties": [
+            ("", [
+                "Recruit workers affected by layoffs or closures and coordinate referrals with Rapid Response partners, including at layoff events.",
+                "Verify eligibility using layoff notices, closure notices, or unemployment insurance records, and enroll eligible workers.",
+                "Review each participant&rsquo;s skills, work history, and prior wages, and together build an Individual Employment Plan that identifies transferable skills, suitable occupations, and any retraining needed.",
+                "Coordinate supportive services and help participants access retraining through Individual Training Accounts or on-the-job training.",
+                "Work with the Business Services Representative to arrange interviews and match participants with jobs that fit their plans.",
+                "Provide follow-up support for up to one year after program exit, with contact at 6 and 12 months after placement.",
+                "Record services and outcomes in IWDS 2.0 the same week they occur.",
+                "Review each case file at least every 30 days so records are accurate and ready for monitoring and audits.",
+                "Spend half of the schedule on other Project H.O.O.D. workforce programs: career coaching, job-search help, and referrals.",
+                "Other duties as assigned.",
+            ]),
+        ],
+        "required": [
+            "At least 2 years of experience in case management, career coaching, or workforce development",
+            "Strong communication and interpersonal skills",
+            "Ability to maintain accurate electronic case records",
+        ],
+        "preferred": [
+            "Bachelor&rsquo;s degree in human services, social work, or a related field, or equivalent experience",
+            "Familiarity with unemployment insurance, WIOA Dislocated Worker services, or Rapid Response services",
+        ],
+        "conditions": "",
+        "fair_chance": False,
+    },
+    {
+        "slug": "career-planner-adult-lead",
+        "title": "Career Planner — Adult Lead",
+        "dept": "",
+        "tag": "tag-green",
+        "type": "Full-time, exempt",
+        "pay": "$50,000 annually",
+        "schedule": "Full-time salaried",
+        "reports_to": "Director of Workforce Development and Resources",
+        "location": "6620 S. King Drive, Chicago",
+        "benefits": "401(k) with employer match, health and dental insurance, paid time off",
+        "term": "",
+        "funding": "",
+        "teaser": "Guide job seekers 18 and older from enrollment to job placement in our new WIOA program.",
+        "summary": (
+            "The Adult Lead Career Planner guides job seekers ages 18 and older from enrollment to job "
+            "placement and manages the adult caseload for Project H.O.O.D.&rsquo;s new Workforce Innovation "
+            "and Opportunity Act (WIOA) delegate program. The planner helps participants set career goals, "
+            "access training, and connect with employers, then provides continued support for job retention "
+            "after placement."
+        ),
+        "summary_2": "",
+        "duties": [
+            ("", [
+                "Recruit and screen adults, verify WIOA eligibility, and enroll eligible participants by registering them in Illinois workNet and keeping supporting documents in IWDS 2.0.",
+                "Assess each participant&rsquo;s skills, interests, work history, and barriers to employment.",
+                "Develop Individual Employment Plans with participants that set out their goals and next steps.",
+                "Help participants compare training providers and apply for Individual Training Accounts for in-demand careers.",
+                "Arrange and document support needs such as transportation passes, tools, work clothing, and identification fees.",
+                "Coach participants on resumes and interviews, and work with the Business Services Representative to connect them with openings and hiring events.",
+                "Provide follow-up support for up to one year after program exit, with check-ins at 6 and 12 months after placement.",
+                "Document services and outcomes in IWDS 2.0, and review each case file at least every 30 days so records are accurate, current, and audit-ready.",
+                "Other duties as assigned.",
+            ]),
+        ],
+        "required": [
+            "At least 2 years of experience in case management, career coaching, or workforce development",
+            "Strong communication and interpersonal skills",
+            "Ability to maintain accurate electronic case records",
+        ],
+        "preferred": [
+            "Bachelor&rsquo;s degree in human services, social work, or a related field, or equivalent experience",
+            "Prior experience with WIOA programs or an American Job Center",
+            "Experience serving returning citizens and South Side residents",
+        ],
+        "conditions": "",
+        "fair_chance": False,
+    },
 ]
 
 
@@ -4373,6 +4473,8 @@ def _job_facts_html(job):
         rows.append(("Term", job["term"]))
     if job.get("funding"):
         rows.append(("Funding", job["funding"]))
+    if job.get("benefits"):
+        rows.append(("Benefits", job["benefits"]))
     cells = "".join(
         f'<div style="padding:10px 0;border-bottom:1px solid var(--line);">'
         f'<div class="eyebrow" style="font-size:10.5px;margin-bottom:2px;">{label}</div>'
@@ -4388,7 +4490,7 @@ def _job_full_html(job):
     duties = ""
     if job.get("duties"):
         duties = '<h3 style="margin-top:var(--sp-4);">What you&rsquo;ll do</h3>' + "".join(
-            f'<h4 style="margin-top:var(--sp-3);">{heading}</h4>{_job_ul(items)}'
+            (f'<h4 style="margin-top:var(--sp-3);">{heading}</h4>' if heading else "") + _job_ul(items)
             for heading, items in job["duties"]
         )
     # A role can be posted before its full JD exists. In that case we show what
@@ -4428,13 +4530,12 @@ def _job_full_html(job):
     <div class="grid-2" style="align-items:start;">
       <div>
         <p style="font-family:var(--font-serif);font-size:var(--fs-lead);">{job['summary']}</p>
-        <p>{job['summary_2']}</p>
+        {'<p>' + job['summary_2'] + '</p>' if job.get('summary_2') else ''}
         {duties}
         {quals}
         {first_year}
         {note}
-        <h3 style="margin-top:var(--sp-4);">Schedule and working conditions</h3>
-        <p>{job['conditions']}</p>
+        {'<h3 style="margin-top:var(--sp-4);">Schedule and working conditions</h3><p>' + job['conditions'] + '</p>' if job.get('conditions') else ''}
         {fair}
       </div>
       <div>
@@ -4467,7 +4568,7 @@ careers_body = f"""
   <div class="wrap">
     <div class="eyebrow" style="color:var(--yellow);">Careers</div>
     <h1>Come build it <span class="hl-yellow">with us.</span></h1>
-    <p class="lead">{_jobs_count} open roles in Woodlawn — re-entry, workforce, and impact. Every one of them is a job where you will know the names of the people you serve.</p>
+    <p class="lead">{_jobs_count} open roles in Woodlawn — workforce and impact. Every one of them is a job where you will know the names of the people you serve.</p>
     <div class="btn-group" style="margin-top:var(--sp-3);">
       <a class="btn btn-yellow" href="#openings">See the openings &darr;</a>
       <a class="btn btn-outline-light" href="mailto:{CAREERS_EMAIL}">Email us a r&eacute;sum&eacute;</a>
