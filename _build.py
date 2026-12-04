@@ -1147,7 +1147,7 @@ home_body = f"""
       <p>To participate, you must be at least 17 years old, have a valid driver's license, and be able to attend all three class days each week.</p>
       <p>Ready to take the first step? Complete the interest form below to let us know you're interested.</p>
       <div style="margin-top:var(--sp-3);display:flex;gap:12px;flex-wrap:wrap;">
-        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSexNnGin6KO9Ds5ZRyc2vBghx95Aut2XeN9EiHjV75MqHPlRw/viewform?usp=header">Complete the interest form</a>
+        <a class="btn btn-primary" href="https://forms.gle/eQ7fHbYJFNxHYidK7">Complete the interest form</a>
       </div>
     </div>
   </div>
