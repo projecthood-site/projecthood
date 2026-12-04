@@ -1140,11 +1140,9 @@ home_body = f"""
 <section class="section bg-offwhite">
   <div class="wrap" style="max-width:680px;">
     <div>
-      <img src="img/project_hood_automotive_training_gray_coveralls.png" alt="Automotive Technology Repair Training flyer" style="width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 14px 44px rgba(0,0,0,.18);margin-bottom:var(--sp-3);">
-    </div>
-    <div>
       <div class="eyebrow" style="color:var(--green);">New at Project H.O.O.D.</div>
       <h2>Automotive Technology Repair Training</h2>
+      <img src="img/project_hood_automotive_training_gray_coveralls.png" alt="Automotive Technology Repair Training flyer" style="width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 14px 44px rgba(0,0,0,.18);margin:var(--sp-3) 0;">
       <p style="font-size:var(--fs-lead);">Interested in what goes on under the hood? Project H.O.O.D. invites you to explore a career in automotive repair through our new Automotive Technology Repair Training Program. Classes begin the week of January 18, 2027, and meet three days a week.</p>
       <p>To participate, you must be at least 17 years old, have a valid driver's license, and be able to attend all three class days each week.</p>
       <p>Ready to take the first step? Complete the interest form below to let us know you're interested.</p>
