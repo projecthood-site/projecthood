@@ -1146,7 +1146,7 @@ home_body = f"""
       <p style="font-size:var(--fs-lead);">Interested in what goes on under the hood? Project H.O.O.D. invites you to explore a career in automotive repair through our new Automotive Technology Repair Training Program. Classes begin the week of January 18, 2027, and meet three days a week.</p>
       <p>To participate, you must be at least 17 years old, have a valid driver's license, and be able to attend all three class days each week.</p>
       <p>Ready to take the first step? Complete the interest form below to let us know you're interested.</p>
-      <div style="margin-top:var(--sp-3);display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+      <div style="margin-top:var(--sp-3);display:flex;gap:12px;flex-wrap:wrap;justify-content:center;text-align:center;width:100%;">
         <a class="btn btn-primary" href="https://forms.gle/eQ7fHbYJFNxHYidK7">Complete the interest form</a>
       </div>
     </div>
