@@ -1136,6 +1136,25 @@ home_body = f"""
   </div>
 </section>
 
+<!-- NEW: AUTOMOTIVE TECHNOLOGY REPAIR TRAINING -->
+<section class="section bg-offwhite">
+  <div class="wrap grid-2" style="align-items:center;gap:var(--sp-4);">
+    <div>
+      <div class="eyebrow" style="color:var(--green);">New at Project H.O.O.D.</div>
+      <h2>Automotive Technology Repair Training</h2>
+      <p style="font-size:var(--fs-lead);">Interested in what goes on under the hood? Project H.O.O.D. invites you to explore a career in automotive repair through our new Automotive Technology Repair Training Program. Classes begin the week of January 18, 2027, and meet three days a week.</p>
+      <p>To participate, you must be at least 17 years old, have a valid driver's license, and be able to attend all three class days each week.</p>
+      <p>Ready to take the first step? Complete the interest form below or scan the QR code on the flyer to let us know you're interested.</p>
+      <div style="margin-top:var(--sp-3);display:flex;gap:12px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSexNnGin6KO9Ds5ZRyc2vBghx95Aut2XeN9EiHjV75MqHPlRw/viewform?usp=header">Complete the interest form</a>
+      </div>
+    </div>
+    <div>
+      <img src="img/automotive-training-flyer.jpg" alt="Automotive Technology Repair Training flyer" style="width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 14px 44px rgba(0,0,0,.18);">
+    </div>
+  </div>
+</section>
+
 <!-- WHO WE ARE -->
 <section class="section bg-offwhite">
   <div class="wrap grid-2" style="align-items:center;">
