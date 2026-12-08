@@ -217,18 +217,33 @@ def _build_event_cards_html(events, is_past=False):
                     url = _repl
                     overridden = True
                     break
-        # Media: real Eventbrite flyer if available, else a branded colored tile
+        # Media. House rule: show the WHOLE flyer, never cropped. Every card uses
+        # the same 4:5 portrait frame (the house flyer size, 1080 x 1350), so a
+        # flyer of another shape is fitted inside it rather than cut.
+        # No flyer -> an automatic branded card built from the event's details.
         if ev.get("image"):
-            img_style = "width:100%;height:240px;object-fit:cover;display:block;"
+            img_style = ("width:100%;aspect-ratio:4/5;object-fit:contain;display:block;"
+                         "background:#231f21;")
             if is_past:
                 img_style += "filter:grayscale(35%);opacity:.9;"
             media = (f'<img src="{ev["image"]}" alt="{safe_title} flyer" loading="lazy" '
                      f'style="{img_style}">')
         else:
-            media = (f'<div class="img-ph" style="min-height:240px;background:{color};display:flex;'
-                     f'align-items:center;justify-content:center;text-align:center;padding:20px;'
-                     f'color:var(--white);font-family:var(--font-display);text-transform:uppercase;'
-                     f'letter-spacing:.06em;font-size:14px;line-height:1.3;">{safe_title}</div>')
+            _day, _, _time = ev["date_str"].partition(" · ")
+            _ink = "var(--dark)" if color == "var(--yellow)" else "var(--white)"
+            _tile_style = (f"aspect-ratio:4/5;background:{color};color:{_ink};display:flex;"
+                           "flex-direction:column;justify-content:space-between;padding:22px;")
+            if is_past:
+                _tile_style += "filter:grayscale(35%);opacity:.9;"
+            media = (f'<div style="{_tile_style}">'
+                     f'<div style="font-size:11px;font-weight:800;letter-spacing:.14em;'
+                     f'text-transform:uppercase;">Project H.O.O.D.</div>'
+                     f'<div><div style="font-family:var(--font-display);text-transform:uppercase;'
+                     f'font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.08;">{safe_title}</div>'
+                     f'<div style="margin-top:14px;font-size:15px;font-weight:800;text-transform:uppercase;'
+                     f'letter-spacing:.06em;">{_day}</div>'
+                     f'<div style="font-size:14px;font-weight:600;">{_time}</div></div>'
+                     f'<div style="font-size:13px;font-weight:600;">{safe_loc}</div></div>')
         loc_line = f'{safe_loc} · Free' if ev.get("is_free") else safe_loc
         # Recurring: label the card with its next date and offer the full list.
         date_line = ev["date_str"]
@@ -282,6 +297,40 @@ GCAL_ID = ("c_aaab49ab274191a67fd34d3ec23430823e39f8a684eb5358c53ccfc"
 GCAL_ICS_URL = ("https://calendar.google.com/calendar/ical/"
                 + GCAL_ID.replace("@", "%40") + "/public/basic.ics")
 GCAL_HORIZON_DAYS = 180   # only show calendar events this far out
+
+# --- Event pages (events.projecthood.org) ---------------------------------
+# Events created in Zoho carry an RSVP link like
+# https://events.projecthood.org/e/<event number>. That link is the first URL
+# in the public calendar entry, so the card's button already points to it.
+# The same event number lets the build ask the event pages for the flyer.
+# Only a flyer that passed the QR-code check is ever returned, so a blocked
+# flyer cannot reach the website.
+EVENT_PAGES_HOSTS = ("events.projecthood.org", "ph-event-signin.vercel.app")
+EVENT_PAGES_API = "https://events.projecthood.org/api/event?e="
+FLYER_HOST_SUFFIX = ".public.blob.vercel-storage.com"
+
+
+def _event_pages_flyer(url):
+    """Return the approved flyer image URL for an events.projecthood.org link, or ''."""
+    if urlreq is None or not url:
+        return ""
+    m = re.match(r"https://([^/]+)/e/(\d{10,20})/?(?:[?#].*)?$", url)
+    if not m or m.group(1).lower() not in EVENT_PAGES_HOSTS:
+        return ""
+    try:
+        req = urlreq.Request(EVENT_PAGES_API + m.group(2),
+                             headers={"User-Agent": "ph-site-build"})
+        with urlreq.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode("utf-8", "replace"))
+    except Exception as exc:
+        print(f"  [Events] Could not look up a flyer: {exc}")
+        return ""
+    flyer = str(data.get("flyer") or "").strip()
+    host = re.match(r"https://([a-z0-9.-]+)/[A-Za-z0-9._/%-]+$", flyer)
+    if not host or not host.group(1).endswith(FLYER_HOST_SUFFIX):
+        return ""
+    return flyer
+
 
 # --- Admin panel events (Supabase) ---------------------------------------
 # The admin panel at projecthood-admin.vercel.app writes events to Supabase.
@@ -426,7 +475,7 @@ def _gcal_fetch_events():
             "date_str": dt.strftime("%a, %b %-d · %-I:%M %p"),
             "location": loc,
             "url": url,
-            "image": "",
+            "image": _event_pages_flyer(url) if m else "",
             "is_free": True,          # community calendar events are free
             "cta": "RSVP" if m else "Details",
             "_dt": dt.strftime("%Y-%m-%dT%H:%M:%S"),
