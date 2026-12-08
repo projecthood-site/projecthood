@@ -326,6 +326,10 @@ def _event_pages_flyer(url):
         print(f"  [Events] Could not look up a flyer: {exc}")
         return ""
     flyer = str(data.get("flyer") or "").strip()
+    # Either a designer flyer that passed the QR check (kept in file storage),
+    # or the automatic flyer the event pages draw for an event that has none.
+    if re.match(r"https://events\.projecthood\.org/card/\d{10,20}$", flyer):
+        return flyer
     host = re.match(r"https://([a-z0-9.-]+)/[A-Za-z0-9._/%-]+$", flyer)
     if not host or not host.group(1).endswith(FLYER_HOST_SUFFIX):
         return ""
