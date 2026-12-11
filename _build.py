@@ -1158,8 +1158,12 @@ YEAR_END_VIDEO_CTA_URL = "https://projecthood.networkforgood.com/"
 YEAR_END_VIDEO_CTA_TEXT = "Give before December 31"
 
 
-def _year_end_video():
-    """The year-end video section, or an empty string once the appeal is over."""
+def _year_end_video(bg="bg-black"):
+    """The year-end video section, or an empty string once the appeal is over.
+
+    bg is the section background class, so each page can keep adjacent
+    sections from repeating the same background.
+    """
     from datetime import date
     try:
         last = date.fromisoformat(YEAR_END_VIDEO_LAST_DAY)
@@ -1174,7 +1178,7 @@ def _year_end_video():
     return (
         '<!-- END OF YEAR VIDEO - auto-removes after '
         + YEAR_END_VIDEO_LAST_DAY + ' -->\n'
-        '<section class="section bg-black">\n'
+        '<section class="section ' + bg + '">\n'
         '  <div class="wrap" style="max-width:900px;text-align:center;">\n'
         '    <div class="eyebrow" style="color:var(--yellow);">Year end</div>\n'
         '    <h2 style="color:#fff;">' + YEAR_END_VIDEO_TITLE + '</h2>\n'
@@ -1594,6 +1598,7 @@ pastor_brooks_body = """
   </div>
 </section>
 
+<!--YEAR_END_VIDEO-->
 <section class="section">
   <div class="wrap">
     <div class="eyebrow" style="color:var(--red);">Rooftop Revelations</div>
@@ -1690,6 +1695,7 @@ letter_body = """
   </div>
 </section>
 
+<!--YEAR_END_VIDEO-->
 <section class="cta-strip">
   <div class="wrap">
     <h2>Give. Volunteer. <span class="hl-yellow">Tell somebody.</span></h2>
@@ -3279,6 +3285,7 @@ ways_to_give_body = f"""
   </div>
 </section>
 
+{_year_end_video("bg-green")}
 <!-- INTRO -->
 <section class="section" id="ways">
   <div class="wrap" style="text-align:center;max-width:720px;">
@@ -4872,6 +4879,10 @@ careers_body = f"""
 # ---------------------------------------------------------------------------
 # Registry — (filename, title, meta, active key, body)
 # ---------------------------------------------------------------------------
+# Year-end video on the founder pages (these bodies are plain strings).
+pastor_brooks_body = pastor_brooks_body.replace("<!--YEAR_END_VIDEO-->", _year_end_video("bg-black"))
+letter_body = letter_body.replace("<!--YEAR_END_VIDEO-->", _year_end_video("bg-black"))
+
 pages = [
     ("index.html",       "Home",                         "Project H.O.O.D. — a community-rooted nonprofit investing in Chicago's South Side through violence prevention, workforce development, health & wellness, youth programming, and re-entry services.", None,            home_body),
     ("about.html",       "About",                        "Project H.O.O.D. was founded by Pastor Corey B. Brooks in 2012. A decade of showing up in Woodlawn.",                                   "a_about",        about_body),
