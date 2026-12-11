@@ -1138,8 +1138,73 @@ _gt_banner = _giving_tuesday_banner()
 print("  [Home] Giving Tuesday banner: " + ("LIVE" if _gt_banner else "expired, not rendered"))
 
 
+# --- End-of-year pitch video --------------------------------------------
+# Pastor Brooks's year-end appeal, embedded from YouTube. Embedded rather than
+# self-hosted because the source file is HEVC, which does not play in Chrome or
+# Firefox, and because GitHub Pages is not a video CDN.
+#
+# youtube-nocookie.com is deliberate: it sets no tracking cookie until the
+# viewer actually presses play.
+#
+# Like the campaign banner, this removes itself after the last day below.
+YEAR_END_VIDEO_LAST_DAY = "2026-12-31"          # inclusive
+YEAR_END_VIDEO_ID = "ixgl9eSjSYk"
+YEAR_END_VIDEO_TITLE = "A message from Pastor Brooks"
+YEAR_END_VIDEO_BLURB = (
+    "Three minutes on what this year made possible in Woodlawn - and what "
+    "your gift finishes."
+)
+YEAR_END_VIDEO_CTA_URL = "https://projecthood.networkforgood.com/"
+YEAR_END_VIDEO_CTA_TEXT = "Give before December 31"
+
+
+def _year_end_video():
+    """The year-end video section, or an empty string once the appeal is over."""
+    from datetime import date
+    try:
+        last = date.fromisoformat(YEAR_END_VIDEO_LAST_DAY)
+    except ValueError:
+        return ""
+    if date.today() > last:
+        return ""
+    src = (
+        "https://www.youtube-nocookie.com/embed/" + YEAR_END_VIDEO_ID
+        + "?rel=0&amp;modestbranding=1"
+    )
+    return (
+        '<!-- END OF YEAR VIDEO - auto-removes after '
+        + YEAR_END_VIDEO_LAST_DAY + ' -->\n'
+        '<section class="section bg-black">\n'
+        '  <div class="wrap" style="max-width:900px;text-align:center;">\n'
+        '    <div class="eyebrow" style="color:var(--yellow);">Year end</div>\n'
+        '    <h2 style="color:#fff;">' + YEAR_END_VIDEO_TITLE + '</h2>\n'
+        '    <p class="lead" style="color:rgba(255,255,255,.85);'
+        'margin-left:auto;margin-right:auto;">' + YEAR_END_VIDEO_BLURB + '</p>\n'
+        '    <div style="position:relative;width:100%;padding-top:56.25%;'
+        'margin-top:22px;border-radius:8px;overflow:hidden;background:#000;">\n'
+        '      <iframe src="' + src + '"\n'
+        '        title="' + YEAR_END_VIDEO_TITLE + ' - Project H.O.O.D."\n'
+        '        style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"\n'
+        '        loading="lazy" allowfullscreen\n'
+        '        allow="accelerometer; clipboard-write; encrypted-media; '
+        'gyroscope; picture-in-picture; web-share"></iframe>\n'
+        '    </div>\n'
+        '    <p style="margin-top:22px;">'
+        '<a class="btn btn-yellow" href="' + YEAR_END_VIDEO_CTA_URL + '">'
+        + YEAR_END_VIDEO_CTA_TEXT + '</a></p>\n'
+        '  </div>\n'
+        '</section>'
+    )
+
+
+_year_end_block = _year_end_video()
+print("  [Home] Year-end video: "
+      + ("LIVE" if _year_end_block else "expired, not rendered"))
+
+
 home_body = f"""
 {_gt_banner}
+{_year_end_block}
 <!-- HERO — LEO CENTER -->
 <section class="hero bg-black">
   <div class="wrap">
