@@ -1149,7 +1149,8 @@ print("  [Home] Giving Tuesday banner: " + ("LIVE" if _gt_banner else "expired, 
 # Like the campaign banner, this removes itself after the last day below.
 YEAR_END_VIDEO_LAST_DAY = "2026-12-31"          # inclusive
 YEAR_END_VIDEO_ID = "ixgl9eSjSYk"
-YEAR_END_VIDEO_TITLE = "A message from Pastor Brooks"
+YEAR_END_VIDEO_TITLE = "90,000 sq ft of Opportunity"
+YEAR_END_VIDEO_EYEBROW = "A message from Pastor Brooks"
 YEAR_END_VIDEO_BLURB = (
     "Three minutes on what this year made possible in Woodlawn - and what "
     "your gift finishes."
@@ -1186,14 +1187,14 @@ def _year_end_video(bg="bg-black"):
         + YEAR_END_VIDEO_LAST_DAY + ' -->\n'
         '<section class="section ' + bg + '">\n'
         '  <div class="wrap" style="max-width:' + ("1000px" if bg == "bg-spotlight" else "900px") + ';text-align:center;">\n'
-        '    <div class="eyebrow" style="color:' + accent + ';">Year end</div>\n'
+        '    <div class="eyebrow" style="color:' + accent + ';">' + YEAR_END_VIDEO_EYEBROW + '</div>\n'
         '    <h2 style="color:' + ink + ';">' + YEAR_END_VIDEO_TITLE + '</h2>\n'
         '    <p class="lead" style="color:' + ink + ';opacity:.85;'
         'margin-left:auto;margin-right:auto;">' + YEAR_END_VIDEO_BLURB + '</p>\n'
         '    <div class="spotlight-frame" style="position:relative;width:100%;padding-top:56.25%;'
         'margin-top:22px;border-radius:8px;overflow:hidden;background:var(--black);">\n'
         '      <iframe src="' + src + '"\n'
-        '        title="' + YEAR_END_VIDEO_TITLE + ' - Project H.O.O.D."\n'
+        '        title="' + YEAR_END_VIDEO_TITLE + ' - ' + YEAR_END_VIDEO_EYEBROW + '"\n'
         '        style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"\n'
         '        loading="lazy" allowfullscreen\n'
         '        allow="accelerometer; clipboard-write; encrypted-media; '
