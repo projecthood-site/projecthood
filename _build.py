@@ -1171,6 +1171,12 @@ def _year_end_video(bg="bg-black"):
         return ""
     if date.today() > last:
         return ""
+    # The light brand blue (picked to match the video thumbnail's backdrop)
+    # needs dark text; the dark backgrounds keep white text and a yellow eyebrow.
+    if bg == "bg-blue":
+        ink, accent = "var(--black)", "var(--black)"
+    else:   # dark backgrounds, including the bg-spotlight gradient
+        ink, accent = "var(--white)", "var(--yellow)"
     src = (
         "https://www.youtube-nocookie.com/embed/" + YEAR_END_VIDEO_ID
         + "?rel=0&amp;modestbranding=1"
@@ -1179,13 +1185,13 @@ def _year_end_video(bg="bg-black"):
         '<!-- END OF YEAR VIDEO - auto-removes after '
         + YEAR_END_VIDEO_LAST_DAY + ' -->\n'
         '<section class="section ' + bg + '">\n'
-        '  <div class="wrap" style="max-width:900px;text-align:center;">\n'
-        '    <div class="eyebrow" style="color:var(--yellow);">Year end</div>\n'
-        '    <h2 style="color:#fff;">' + YEAR_END_VIDEO_TITLE + '</h2>\n'
-        '    <p class="lead" style="color:rgba(255,255,255,.85);'
+        '  <div class="wrap" style="max-width:' + ("1000px" if bg == "bg-spotlight" else "900px") + ';text-align:center;">\n'
+        '    <div class="eyebrow" style="color:' + accent + ';">Year end</div>\n'
+        '    <h2 style="color:' + ink + ';">' + YEAR_END_VIDEO_TITLE + '</h2>\n'
+        '    <p class="lead" style="color:' + ink + ';opacity:.85;'
         'margin-left:auto;margin-right:auto;">' + YEAR_END_VIDEO_BLURB + '</p>\n'
-        '    <div style="position:relative;width:100%;padding-top:56.25%;'
-        'margin-top:22px;border-radius:8px;overflow:hidden;background:#000;">\n'
+        '    <div class="spotlight-frame" style="position:relative;width:100%;padding-top:56.25%;'
+        'margin-top:22px;border-radius:8px;overflow:hidden;background:var(--black);">\n'
         '      <iframe src="' + src + '"\n'
         '        title="' + YEAR_END_VIDEO_TITLE + ' - Project H.O.O.D."\n'
         '        style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"\n'
@@ -1201,7 +1207,7 @@ def _year_end_video(bg="bg-black"):
     )
 
 
-_year_end_block = _year_end_video()
+_year_end_block = _year_end_video("bg-spotlight")   # gradient sampled from the thumbnail
 print("  [Home] Year-end video: "
       + ("LIVE" if _year_end_block else "expired, not rendered"))
 
