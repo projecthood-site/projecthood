@@ -1,0 +1,36 @@
+name: Admin token check
+
+# Weekly check on the website admin panel's GitHub token.
+#
+# The admin panel's public health page reports "ok: false" when saving and
+# publishing are broken, or when its GitHub token expires within 30 days. If
+# that happens this job fails, and GitHub emails the people who watch this
+# repository's Actions, so the token can be rotated before it lapses.
+#
+# Needs no secrets: it reads only the public status, which carries no repo name,
+# expiry date or token.
+
+on:
+  schedule:
+    # Mondays at 14:00 UTC (8 AM Central in winter, 9 AM in summer).
+    - cron: '0 14 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read the admin panel health page
+        run: |
+          set -euo pipefail
+          body=$(curl --silent --show-error --fail --max-time 30 --retry 3 --retry-delay 10 \
+            https://projecthood-admin.vercel.app/api/health)
+          echo "Health response: $body"
+          ok=$(printf '%s' "$body" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(str(d.get("ok") is True and d.get("publishing")=="ok").lower())')
+          if [ "$ok" != "true" ]; then
+            echo "::error::The admin panel reports a problem with its GitHub token (expiring within 30 days, expired, or unable to write). Rotate GITHUB_TOKEN in the projecthood-admin Vercel project."
+            exit 1
+          fi
+          echo "Admin token looks healthy."
