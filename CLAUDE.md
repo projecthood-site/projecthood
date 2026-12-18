@@ -16,8 +16,9 @@ to *view* — every `.html` file renders on its own.
 - **GitHub repo:** `projecthood-site/projecthood`
 - **Working branch:** `staging` — make all edits here.
 - **Deploy:** GitHub Pages serves from the **`main`** branch (root). Changes go
-  live only after `staging` is merged into `main`. Production `projecthood.org`
-  is still on Squarespace pending DNS cutover (see `LAUNCH_RUNBOOK.md`).
+  live only after `staging` is merged into `main`. `projecthood.org` has been
+  served from GitHub Pages since the DNS cutover (the old Squarespace site is
+  retired; `LAUNCH_RUNBOOK.md` is kept for reference).
 
 ## Golden rules
 
@@ -70,7 +71,7 @@ tokens — do not hardcode these values:
 
 Fonts are Oswald (display / headings), Zilla Slab (body), Montserrat — these are
 licensed web substitutes for the print-only Akkordeon Nine and Freight Micro in
-the guide. The full guide PDF lives in the parent project folder.
+the guide. The full guide PDF is in Google Drive (and the InDesign file in the Dropbox team folder): https://drive.google.com/file/d/1cClY0d96j0fwUWM7KcpwUxWmco6u5ode/view
 
 ## Conventions
 
@@ -85,9 +86,6 @@ the guide. The full guide PDF lives in the parent project folder.
   - Volunteer + Contact → Google Form embeds
   - Construction cohort application → Google Form (workforce-development.html;
     currently a `[GOOGLE FORM APPLICATION URL]` placeholder awaiting the real link)
-- **Preview state:** pages still carry a "PREVIEW BUILD" banner and
-  `noindex,nofollow`. These are removed at launch via the `_build.py` HEAD
-  template — see `LAUNCH_RUNBOOK.md`. Don't remove them ad hoc.
 
 ## After editing — verify
 

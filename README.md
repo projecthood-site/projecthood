@@ -2,8 +2,8 @@
 
 Source for Project H.O.O.D.'s website — a Chicago nonprofit helping youth, young adults, and families in the Woodlawn / Greater Grand Crossing neighborhoods find pathways out of poverty and violence through entrepreneurship, vocational training, and mentorship.
 
-**Live site:** projecthood.org *(pending DNS cutover — currently served by Squarespace)*
-**Preview:** enable GitHub Pages in repo Settings → Pages → Deploy from `main` branch → `/ (root)`
+**Live site:** projecthood.org, served by GitHub Pages from the `main` branch.
+**Editing:** see [UPDATING_WITH_CLAUDE.md](UPDATING_WITH_CLAUDE.md). Everything runs in the cloud.
 
 ## What's here
 
