@@ -4,7 +4,8 @@ on:
   push:
     branches: [main, staging]
   schedule:
-    # 6 AM Central Time daily (11 AM UTC)
+    # Daily at 11:00 UTC (5 AM Central in winter, 6 AM in summer).
+    # GitHub can start scheduled runs late; that is normal.
     - cron: '0 11 * * *'
   workflow_dispatch:   # lets you trigger a manual rebuild from GitHub.com
 
@@ -16,12 +17,12 @@ jobs:
 
     steps:
       - name: Check out repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0   # full history, so the staging sync below can compare branches
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
